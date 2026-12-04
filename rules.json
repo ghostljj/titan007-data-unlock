@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "priority": 1,
+        "action": {
+            "type": "redirect",
+            "redirect": {
+                "extensionPath": "/src/sdk-stub.js"
+            }
+        },
+        "condition": {
+            "urlFilter": "||ai.titan007.com/DataRightsSDK.js",
+            "resourceTypes": [
+                "script"
+            ]
+        }
+    }
+]

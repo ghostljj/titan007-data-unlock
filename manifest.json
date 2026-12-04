@@ -1,0 +1,84 @@
+{
+    "manifest_version": 3,
+    "name": "titan007 数据解锁 (Titan007 Data Unlocker)",
+    "version": "1.2.1",
+    "description": "接管 titan007 的 DataRights 权益 SDK，跳过登录门禁；提供解锁/锁定二合一双开关、图标状态提示，修复 live 与 index2in1 页面卡在「正在载入比分数据」遮罩的问题。",
+    "permissions": [
+        "scripting",
+        "activeTab",
+        "storage",
+        "declarativeNetRequest"
+    ],
+    "host_permissions": [
+        "https://vip.titan007.com/*",
+        "https://live.titan007.com/*",
+        "https://1x2.titan007.com/*",
+        "https://ai.titan007.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background.js"
+    },
+    "declarative_net_request": {
+        "rule_resources": [
+            {
+                "id": "t7_rules",
+                "enabled": true,
+                "path": "rules.json"
+            }
+        ]
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/inject.js",
+                "src/sdk-stub.js"
+            ],
+            "matches": [
+                "https://vip.titan007.com/*",
+                "https://live.titan007.com/*",
+                "https://1x2.titan007.com/*"
+            ]
+        }
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://vip.titan007.com/*",
+                "https://live.titan007.com/*",
+                "https://1x2.titan007.com/*"
+            ],
+            "js": [
+                "src/shim.js"
+            ],
+            "run_at": "document_start",
+            "all_frames": true
+        },
+        {
+            "matches": [
+                "https://vip.titan007.com/*",
+                "https://live.titan007.com/*",
+                "https://1x2.titan007.com/*"
+            ],
+            "js": [
+                "src/inject.js"
+            ],
+            "run_at": "document_start",
+            "world": "MAIN",
+            "all_frames": true
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "titan007 数据解锁",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

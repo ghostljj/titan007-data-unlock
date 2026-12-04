@@ -344,6 +344,14 @@ titan007-data-unlock/
 - 每个 Release 附带该版本的产物 `titan007-data-unlock-vX.Y.Z.zip`，普通用户按「路径 A」下载解压后侧载；GitHub 自动生成的 `Source code (zip)` 不带版本号命名，不推荐给普通用户。
 - zip 内容：`manifest.json`、`popup.html`、`popup.js`、`rules.json`、`src/`、`icons/`、`README.md`；**不含** `.git` 与 `_metadata`（`_metadata` 为本地发布脚本的元数据目录，已在 `.gitignore` 中忽略）。
 - 当前版本 **v1.2.1** 下载页：<https://github.com/ghostljj/titan007-data-unlock/releases/tag/v1.2.1>
-- 维护者发布流程：改 `manifest.json` 版本号 → 打 `git tag vX.Y.Z` → 推 tag → 打包 `titan007-data-unlock-vX.Y.Z.zip` → 在 GitHub 用同名 tag 创建 Release 并上传 zip。
+- 维护者发布流程：在仓库根执行一条命令，即可完成「改版本号 → 打包 → 提交 → 打 tag 推 tag → 创建 GitHub Release 并上传 zip」：
+
+  `powershell -ExecutionPolicy Bypass -File .\release.ps1 1.2.2`
+
+  - 版本号可写 `1.2.2` 或 `v1.2.2`，脚本内部统一为 `x.y.z` 与 tag `vX.Y.Z`；脚本会自动改 `manifest.json` 的 `version`、README 里的当前版本锚点，按白名单打包 zip，提交并打 tag 推送，再用 `gh` 创建 Release 上传 zip 并校验资产。
+  - `-DryRun`：只预演并打印将要执行的每一步，不改文件、不执行 git 写操作、不创建 tag 与 Release。
+  - `-SkipPush`：只本地改版本号、打包、提交、打 tag，不推远端、不发 Release。
+  - `-AllowDirty`：允许工作区存在未提交改动（默认要求工作区干净）。
+  - `-NotesFile <路径>`：指定本版 Release 说明文件；不指定则使用脚本内置的中文模板。
 
 

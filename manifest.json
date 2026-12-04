@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "titan007 数据解锁 (Titan007 Data Unlocker)",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "description": "接管 titan007 的 DataRights 权益 SDK，跳过登录门禁；提供解锁/锁定二合一双开关、图标状态提示，修复 live 与 index2in1 页面卡在「正在载入比分数据」遮罩的问题。",
     "permissions": [
         "scripting",

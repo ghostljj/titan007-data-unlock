@@ -1,4 +1,4 @@
-# titan007 数据解锁（Titan007 Data Unlocker） v1.2.1
+# titan007 数据解锁（Titan007 Data Unlocker） v1.2.2
 
 Chrome MV3 扩展：接管 titan007 的 DataRights 权益 SDK，跳过登录门禁，让 vip / live / 1x2 页面直接渲染完整赔率数据；并修复 `live.titan007.com/index2in1.aspx` 在 Chrome 下加载卡死的问题。
 
@@ -8,12 +8,12 @@ Chrome MV3 扩展：接管 titan007 的 DataRights 权益 SDK，跳过登录门�
 
 ### 路径 A：从 GitHub Releases 下载 zip（推荐）
 
-1. 打开 Releases 页面：<https://github.com/ghostljj/titan007-data-unlock/releases>，下载当前版本的 `titan007-data-unlock-vX.Y.Z.zip`（最新为 `titan007-data-unlock-v1.2.1.zip`）。
-2. 把 zip 解压到一个**固定目录**，例如 `D:\ChromeWork\titan007-data-unlock-v1.2.1`。这个目录就是扩展的安装位置，之后不要删除、不要随便改名或搬走。
+1. 打开 Releases 页面：<https://github.com/ghostljj/titan007-data-unlock/releases>，下载当前版本的 `titan007-data-unlock-vX.Y.Z.zip`（最新为 `titan007-data-unlock-v1.2.2.zip`）。
+2. 把 zip 解压到一个**固定目录**，例如 `D:\ChromeWork\titan007-data-unlock-v1.2.2`。这个目录就是扩展的安装位置，之后不要删除、不要随便改名或搬走。
 3. 地址栏打开 `chrome://extensions/`。
 4. 打开页面右上角的「开发者模式」。
 5. 点左上角「加载已解压的扩展程序」。
-6. 选择**含 `manifest.json` 的那一层目录**（即解压出来的 `titan007-data-unlock-v1.2.1` 目录本身，不要选它的上一层）。
+6. 选择**含 `manifest.json` 的那一层目录**（即解压出来的 `titan007-data-unlock-v1.2.2` 目录本身，不要选它的上一层）。
 7. 打开目标页面；如果页面本来就开着，**刷新一次**。
 
 ### 路径 B：git clone 源码
@@ -35,7 +35,7 @@ git clone https://github.com/ghostljj/titan007-data-unlock.git
 
 ### 两个最容易踩的坑
 
-- **报「清单文件缺失或不可读」（Manifest file is missing or unreadable）**：说明选中的目录里没有 `manifest.json`，通常是选到了上一层（比如选了 `D:\ChromeWork` 而不是 `D:\ChromeWork\titan007-data-unlock-v1.2.1`）。重新加载，选到 `manifest.json` 直接所在的那一层即可。
+- **报「清单文件缺失或不可读」（Manifest file is missing or unreadable）**：说明选中的目录里没有 `manifest.json`，通常是选到了上一层（比如选了 `D:\ChromeWork` 而不是 `D:\ChromeWork\titan007-data-unlock-v1.2.2`）。重新加载，选到 `manifest.json` 直接所在的那一层即可。
 - **装完 / 更新完页面没反应**：扩展在页面 `document_start` 就完成注入与判定，已经打开的标签页不会自动重挂，必须手动刷新一次（或点弹窗里的「重载本页使设置生效」）。
 
 > 生效范围仅限 `vip.titan007.com`、`live.titan007.com` 与 `1x2.titan007.com`，不影响 titan007 其它子域，也不改动站点服务端数据。
@@ -343,7 +343,7 @@ titan007-data-unlock/
 - 每个版本对应**一个 git tag** 与**一个 GitHub Release**，tag 名与版本号相同（如 `v1.2.1`）。
 - 每个 Release 附带该版本的产物 `titan007-data-unlock-vX.Y.Z.zip`，普通用户按「路径 A」下载解压后侧载；GitHub 自动生成的 `Source code (zip)` 不带版本号命名，不推荐给普通用户。
 - zip 内容：`manifest.json`、`popup.html`、`popup.js`、`rules.json`、`src/`、`icons/`、`README.md`；**不含** `.git` 与 `_metadata`（`_metadata` 为本地发布脚本的元数据目录，已在 `.gitignore` 中忽略）。
-- 当前版本 **v1.2.1** 下载页：<https://github.com/ghostljj/titan007-data-unlock/releases/tag/v1.2.1>
+- 当前版本 **v1.2.2** 下载页：<https://github.com/ghostljj/titan007-data-unlock/releases/tag/v1.2.2>
 - 维护者发布流程：在仓库根执行一条命令，即可完成「改版本号 → 打包 → 提交 → 打 tag 推 tag → 创建 GitHub Release 并上传 zip」：
 
   `powershell -ExecutionPolicy Bypass -File .\release.ps1 1.2.2`

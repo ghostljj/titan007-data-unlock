@@ -34,7 +34,7 @@ git commit -m "release: $TAG"
 # 3) 打包（git archive 直接出 zip，Git Bash 不需要 zip 命令）
 mkdir -p dist
 rm -f "$ZIP"
-git archive --format=zip -o "$ZIP" HEAD -- . ":!.gitignore" ":!release.ps1" ":!release.sh"
+git archive --format=zip -o "$ZIP" HEAD -- . ":!.gitignore" ":!.gitattributes" ":!release.ps1" ":!release.sh"
 
 # 4) 打 tag 并推送
 git tag -a "$TAG" -m "$TAG"

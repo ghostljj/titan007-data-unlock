@@ -342,9 +342,11 @@ titan007-data-unlock/
 - 版本号遵循 `vX.Y.Z`，与 `manifest.json` 中的 `version` 一一对应。
 - 每个版本对应**一个 git tag** 与**一个 GitHub Release**，tag 名与版本号相同（如 `v1.2.1`）。
 - 每个 Release 附带该版本的产物 `titan007-data-unlock-vX.Y.Z.zip`，普通用户按「路径 A」下载解压后侧载；GitHub 自动生成的 `Source code (zip)` 不带版本号命名，不推荐给普通用户。
-- zip 内容：`manifest.json`、`popup.html`、`popup.js`、`rules.json`、`src/`、`icons/`、`README.md`；**不含** `.git` 与 `_metadata`（`_metadata` 为本地发布脚本的元数据目录，已在 `.gitignore` 中忽略）。
+- zip 内容：`manifest.json`、`popup.html`、`popup.js`、`rules.json`、`src/`、`icons/`、`README.md`；**不含** `.git`、`_metadata`、`.gitignore`、`.gitattributes` 与两个发布脚本 `release.ps1` / `release.sh`（`_metadata` 为本地发布脚本的元数据目录，已在 `.gitignore` 中忽略）。
 - 当前版本 **v1.2.2** 下载页：<https://github.com/ghostljj/titan007-data-unlock/releases/tag/v1.2.2>
-- 维护者发布流程：在仓库根执行一条命令，即可完成「改版本号 → 打包 → 提交 → 打 tag 推 tag → 创建 GitHub Release 并上传 zip」：
+- 维护者发布流程：两种脚本任选其一，在仓库根执行一条命令，即可完成「改版本号 → 打包 → 提交 → 打 tag 推 tag → 创建 GitHub Release 并上传 zip」。
+
+  **PowerShell（`release.ps1`，功能最全）**
 
   `powershell -ExecutionPolicy Bypass -File .\release.ps1 1.2.2`
 
@@ -353,5 +355,15 @@ titan007-data-unlock/
   - `-SkipPush`：只本地改版本号、打包、提交、打 tag，不推远端、不发 Release。
   - `-AllowDirty`：允许工作区存在未提交改动（默认要求工作区干净）。
   - `-NotesFile <路径>`：指定本版 Release 说明文件；不指定则使用脚本内置的中文模板。
+
+  **Git Bash（`release.sh`，最短路径）**
+
+  `./release.sh 1.2.2`
+
+  - 可选第二个位置参数指定 Release 说明文件：`./release.sh 1.2.2 notes.md`；不传则用 `gh --generate-notes` 自动生成（tag 之间没有新提交时只会输出一条 Full Changelog 比对链接）。
+  - 强制要求工作区干净（`release.ps1` / `release.sh` / `dist/` 除外），不提供 `-DryRun` / `-SkipPush` / `-AllowDirty`。
+  - 打包用 `git archive --format=zip`，不依赖系统 `zip` 命令；与 PowerShell 版产物一致。
+  - 报 `Unable to create '.git/index.lock'` 时：说明有 git 进程残留锁。删掉 `.git/index.lock`，执行 `git restore manifest.json README.md` 回滚脚本已改的版本号，再重跑（脚本不处理锁）。
+  - 两种方式最终产物完全一致，都产出 `dist/titan007-data-unlock-vX.Y.Z.zip`。
 
 

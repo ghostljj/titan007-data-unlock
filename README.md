@@ -1,19 +1,55 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 9a4db5de683a07a362d00f8211896567_ecad9b11ea2211f1a20652540072b1e8
-    ReservedCode1: FF4k6su28S3E6aM7L3rABSjBx5ZSsWlh4aw1tIyoqD2BSNJY0V/nLI+Q+73iOUaIifmRTGpPnZggBL1867ZB5FwLYhKM0uba+jMJb6wA7wENvM2ButzsDV4KaEyPfBuX1GPwIL7Fz9fS8AFw/S4dOGL0eULO4hA9qgdliXSwun5td6anjC5hERR05Vo=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 9a4db5de683a07a362d00f8211896567_ecad9b11ea2211f1a20652540072b1e8
-    ReservedCode2: FF4k6su28S3E6aM7L3rABSjBx5ZSsWlh4aw1tIyoqD2BSNJY0V/nLI+Q+73iOUaIifmRTGpPnZggBL1867ZB5FwLYhKM0uba+jMJb6wA7wENvM2ButzsDV4KaEyPfBuX1GPwIL7Fz9fS8AFw/S4dOGL0eULO4hA9qgdliXSwun5td6anjC5hERR05Vo=
----
-
-
-
 # titan007 数据解锁（Titan007 Data Unlocker） v1.2.1
 
 Chrome MV3 扩展：接管 titan007 的 DataRights 权益 SDK，跳过登录门禁，让 vip / live / 1x2 页面直接渲染完整赔率数据；并修复 `live.titan007.com/index2in1.aspx` 在 Chrome 下加载卡死的问题。
+
+## 安装方法
+
+> **本扩展是 Chromium（Manifest V3）扩展，未上架 Chrome 应用商店。** 在 Chrome 应用商店里搜不到，也无法从商店一键安装；只能下载源码或 zip 包后，在浏览器里手动「侧载」（加载已解压的扩展程序）。下面三条路径任选其一，路径 A 适合普通用户。
+
+### 路径 A：从 GitHub Releases 下载 zip（推荐）
+
+1. 打开 Releases 页面：<https://github.com/ghostljj/titan007-data-unlock/releases>，下载当前版本的 `titan007-data-unlock-vX.Y.Z.zip`（最新为 `titan007-data-unlock-v1.2.1.zip`）。
+2. 把 zip 解压到一个**固定目录**，例如 `D:\ChromeWork\titan007-data-unlock-v1.2.1`。这个目录就是扩展的安装位置，之后不要删除、不要随便改名或搬走。
+3. 地址栏打开 `chrome://extensions/`。
+4. 打开页面右上角的「开发者模式」。
+5. 点左上角「加载已解压的扩展程序」。
+6. 选择**含 `manifest.json` 的那一层目录**（即解压出来的 `titan007-data-unlock-v1.2.1` 目录本身，不要选它的上一层）。
+7. 打开目标页面；如果页面本来就开着，**刷新一次**。
+
+### 路径 B：git clone 源码
+
+适合开发者，或想随时跟上 master 的情况：
+
+```bash
+git clone https://github.com/ghostljj/titan007-data-unlock.git
+```
+
+然后按路径 A 的第 3～7 步，在「加载已解压的扩展程序」时选择仓库根目录 `titan007-data-unlock`（仓库根下就有 `manifest.json`）。
+
+### 路径 C：已安装，如何更新
+
+1. 下载新版本 zip（如 `titan007-data-unlock-v1.2.2.zip`）。
+2. 解压并**覆盖到原来那个固定目录**（同名文件全部覆盖）。注意保持路径不变，扩展才会沿用原来的配置。
+3. 回到 `chrome://extensions/`，在该扩展卡片上点「重新加载」圆形箭头。
+4. 回到已打开的目标页面，**刷新一次**。
+
+### 两个最容易踩的坑
+
+- **报「清单文件缺失或不可读」（Manifest file is missing or unreadable）**：说明选中的目录里没有 `manifest.json`，通常是选到了上一层（比如选了 `D:\ChromeWork` 而不是 `D:\ChromeWork\titan007-data-unlock-v1.2.1`）。重新加载，选到 `manifest.json` 直接所在的那一层即可。
+- **装完 / 更新完页面没反应**：扩展在页面 `document_start` 就完成注入与判定，已经打开的标签页不会自动重挂，必须手动刷新一次（或点弹窗里的「重载本页使设置生效」）。
+
+> 生效范围仅限 `vip.titan007.com`、`live.titan007.com` 与 `1x2.titan007.com`，不影响 titan007 其它子域，也不改动站点服务端数据。
+
+## 安装常见问题
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 报「清单文件缺失或不可读」 | 加载时选中的目录里没有 `manifest.json` | 重新选目录，指到 `manifest.json` 直接所在那一层（多数是选到了上一层） |
+| 报「Manifest 版本不受支持」 | 浏览器内核太旧，不认识 MV3 / `world: "MAIN"` | 需 **Chrome 111 及以上**；升级浏览器，或换用新版 Chromium 内核浏览器 |
+| 找不到「开发者模式」开关，或无法加载已解压扩展 | 企业策略禁用了开发者模式（`ExtensionDeveloperModeSettings`、`ExtensionInstallAllowlist` 等） | 找 IT 管理员放开策略，或换到不受管控的 Chromium 环境 |
+| 扩展卡片显示「已停用」 | 被手动关掉、被执行策略/权限拦截，或安装目录被移动导致路径失效 | 打开扩展开关；若路径已失效，删除该扩展后按路径 A 重新加载 |
+| 用 Edge 能不能装？ | Edge 同为 Chromium 内核，同样提供「加载已解压的扩展程序」 | 通常可以侧载（步骤与 Chrome 一致）；但企业策略与版本差异可能影响，出问题以 Chrome 111+ 为准 |
+| 控制台报 `TypeError: Cannot redefine property` / `Cannot assign to read only property`，且装了油猴等用户脚本 | 本扩展在 `document_start` 钉死了 `window.DR` 与 `window.XMLHttpRequest`，用户脚本再改写就会失败 | **属预期设计**，见下文「关于与用户脚本的冲突」；站点功能不受影响，无需卸载扩展 |
 
 ## v1.2.1 改了什么
 
@@ -40,15 +76,6 @@ Chrome MV3 扩展：接管 titan007 的 DataRights 权益 SDK，跳过登录门�
 | --- | --- |
 | v1.1.0 | 「解锁」改为可开可关总开关；原「阻止跳 `oldIndexall.aspx`」拆为独立开关；图标按生效状态变色 + 角标；修复 `index2in1` 加载卡死 |
 | v1.0.x | DR 桩 + DOM 兜底 + 1x2 `#mainDiv` 骨架救援；旧内核 `<script>` 兜底注入 |
-
-## 安装
-
-1. 打开 `chrome://extensions/`
-2. 右上角打开「开发者模式」
-3. 点「加载已解压的扩展程序」，选择目录：`D:\ChromeWork\titan007-data-unlock`
-4. 打开或刷新目标页面即可（已打开的页面需刷新一次）
-
-> 生效范围仅限 `vip.titan007.com`、`live.titan007.com` 与 `1x2.titan007.com`，不影响 titan007 其它子域，也不改动站点服务端数据。
 
 ## 两个开关
 
@@ -310,5 +337,13 @@ titan007-data-unlock/
 - 稳定 DR 桩与 DOM 兜底；新增 1x2 oddslist 页 `#mainDiv` 骨架救援；关闭高风险自动重载（`AUTO_RELOAD=false`）。
 - 修复旧内核（Chromium < 111）忽略 `world: "MAIN"` 导致的不生效：`src/shim.js` 用 `<script>` 标签兜底注入。
 
-*（内容由AI生成，仅供参考）*
-*（内容由AI生成，仅供参考）*
+## 版本与发布
+
+- 版本号遵循 `vX.Y.Z`，与 `manifest.json` 中的 `version` 一一对应。
+- 每个版本对应**一个 git tag** 与**一个 GitHub Release**，tag 名与版本号相同（如 `v1.2.1`）。
+- 每个 Release 附带该版本的产物 `titan007-data-unlock-vX.Y.Z.zip`，普通用户按「路径 A」下载解压后侧载；GitHub 自动生成的 `Source code (zip)` 不带版本号命名，不推荐给普通用户。
+- zip 内容：`manifest.json`、`popup.html`、`popup.js`、`rules.json`、`src/`、`icons/`、`README.md`；**不含** `.git` 与 `_metadata`（`_metadata` 为本地发布脚本的元数据目录，已在 `.gitignore` 中忽略）。
+- 当前版本 **v1.2.1** 下载页：<https://github.com/ghostljj/titan007-data-unlock/releases/tag/v1.2.1>
+- 维护者发布流程：改 `manifest.json` 版本号 → 打 `git tag vX.Y.Z` → 推 tag → 打包 `titan007-data-unlock-vX.Y.Z.zip` → 在 GitHub 用同名 tag 创建 Release 并上传 zip。
+
+
